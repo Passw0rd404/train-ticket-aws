@@ -1,73 +1,94 @@
 var express = require('express');
 var router = express.Router();
-
+var crypto = require('crypto');
 var fs = require('fs');
 var path = require('path');
-
 var db = require('./db');
 
-router.get('/', function(req, res, next) {
+function requireJwt(req, res, next) {
+    var auth = req.headers['authorization'] || '';
+    if (!auth.startsWith('Bearer ')) {
+        return res.status(401).json({ ok: false, error: 'Missing Authorization header' });
+    }
+    var token = auth.slice(7).trim();
+    var secret = process.env.JWT_SECRET || '';
+    if (!secret) {
+        return res.status(500).json({ ok: false, error: 'JWT configuration missing' });
+    }
+    var parts = token.split('.');
+    if (parts.length !== 3) {
+        return res.status(401).json({ ok: false, error: 'Invalid token' });
+    }
+    try {
+        var header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
+        if (header.alg !== 'HS256') {
+            return res.status(401).json({ ok: false, error: 'Unsupported algorithm' });
+        }
+        var expectedSig = crypto.createHmac('sha256', secret).update(parts[0] + '.' + parts[1]).digest();
+        var actualSig = Buffer.from(parts[2], 'base64url');
+        if (expectedSig.length !== actualSig.length || !crypto.timingSafeEqual(expectedSig, actualSig)) {
+            return res.status(401).json({ ok: false, error: 'Invalid signature' });
+        }
+        var claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+        if (claims.exp && Math.floor(Date.now() / 1000) >= claims.exp) {
+            return res.status(401).json({ ok: false, error: 'Token expired' });
+        }
+        req.user = claims;
+        return next();
+    } catch (e) {
+        return res.status(401).json({ ok: false, error: 'Invalid token' });
+    }
+}
+
+router.get('/', function (req, res) {
     res.send("welcome to ts-ticket-office-service");
 });
 
-// router.get('/init', function(req, res, next) {
-//     db.initMongo(function(result){
-//         res.set({'Content-Type':'text/json','Encodeing':'utf8'});
-//         result = JSON.stringify(result);
-//         console.log("initResult=" + result);
-//         res.end(result);
-//     });
-// });
-
-router.get('/getRegionList', function(req, res, next) {
-    /*读取region.json*/
+router.get('/getRegionList', function (req, res, next) {
     fs.readFile(path.join(__dirname, "./region.json"), 'utf8', function (err, data) {
-        data = JSON.parse( data );
-        console.log("getRegionList=" + JSON.stringify(data));
-        res.json(data);
+        if (err) return next(err);
+        res.json(JSON.parse(data));
     });
 });
 
-router.get('/getAll', function(req, res, next) {
-    db.getAll(function(result){
-        res.set({'Content-Type':'text/json','Encodeing':'utf8'});
-        console.log("getAll=" + JSON.stringify(result));
+router.get('/getAll', function (req, res, next) {
+    db.getAll(function (err, result) {
+        if (err) return next(err);
         res.json(result);
     });
 });
 
-router.post('/getSpecificOffices', function(req, res, next) {
-    console.log("getSpecificOffices, req.body", req.body);
-    console.log(req.body.province, req.body.city, req.body.region);
-    db.getSpecificOffices(req.body.province, req.body.city, req.body.region, function(result){
-        res.set({'Content-Type':'text/json','Encodeing':'utf8'});
-        console.log("getSpecificOffices=" + JSON.stringify(result));
+router.post('/getSpecificOffices', function (req, res, next) {
+    db.getSpecificOffices(req.body.province, req.body.city, req.body.region, function (err, result) {
+        if (err) return next(err);
+        res.json([{ offices: result.map(function (r) {
+            return {
+                officeName: r.name,
+                address: r.address,
+                workTime: r.workTime,
+                windowNum: r.windowNum
+            };
+        })}]);
+    });
+});
+
+router.post('/addOffice', requireJwt, function (req, res, next) {
+    db.addOffice(req.body.province, req.body.city, req.body.region, req.body.office, function (err, result) {
+        if (err) return next(err);
         res.json(result);
     });
 });
 
-router.post('/addOffice', function(req, res, next) {
-    db.addOffice(req.body.province, req.body.city, req.body.region, req.body.office, function(result){
-        res.set({'Content-Type':'text/json','Encodeing':'utf8'});
-        console.log("addOffice=" + JSON.stringify(result));
+router.post('/deleteOffice', requireJwt, function (req, res, next) {
+    db.deleteOffice(req.body.province, req.body.city, req.body.region, req.body.officeName, function (err, result) {
+        if (err) return next(err);
         res.json(result);
     });
 });
 
-//此处注意，同一个区默认不能有两个名字相同的代售点
-router.post('/deleteOffice', function(req, res, next) {
-    db.deleteOffice(req.body.province, req.body.city, req.body.region, req.body.officeName, function(result){
-        res.set({'Content-Type':'text/json','Encodeing':'utf8'});
-        console.log("deleteOffice=" + JSON.stringify(result));
-        res.json(result);
-    });
-});
-
-//此处注意，同一个区默认不能有两个名字相同的代售点
-router.post('/updateOffice', function(req, res, next) {
-    db.updateOffice(req.body.province, req.body.city, req.body.region, req.body.oldOfficeName, req.body.newOffice, function(result){
-        res.set({'Content-Type':'text/json','Encodeing':'utf8'});
-        console.log("updateOffice=" + JSON.stringify(result));
+router.post('/updateOffice', requireJwt, function (req, res, next) {
+    db.updateOffice(req.body.province, req.body.city, req.body.region, req.body.oldOfficeName, req.body.newOffice, function (err, result) {
+        if (err) return next(err);
         res.json(result);
     });
 });

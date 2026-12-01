@@ -39,6 +39,9 @@ jobs:
           role-duration-seconds: 7200
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
         with:
@@ -76,6 +79,14 @@ jobs:
           framework: terraform
           output_format: cli
           soft_fail: true
+
+      - name: Optional EKS admin principal ARNs
+        env:
+          ADMIN_ARNS: ${{ vars.ADMIN_PRINCIPAL_ARNS }}
+        run: |
+          if [ -n "$ADMIN_ARNS" ]; then
+            echo "TF_VAR_admin_principal_arns=$ADMIN_ARNS" >> "$GITHUB_ENV"
+          fi
 
       - name: Terraform Plan
         run: |

@@ -72,10 +72,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                 .authorizeRequests()
-                .antMatchers("/api/v1/travel2service/**").permitAll()
                 .antMatchers(HttpMethod.PUT, trips).hasAnyRole(admin)
                 .antMatchers(HttpMethod.POST, trips).hasAnyRole(admin)
-                .antMatchers(HttpMethod.DELETE, trips).hasAnyRole(admin)
+                .antMatchers(HttpMethod.DELETE, trips + "/*").hasAnyRole(admin)
+                .antMatchers(HttpMethod.GET, "/api/v1/travel2service/admin_trip").hasAnyRole(admin)
+                .antMatchers("/api/v1/travel2service/**").permitAll()
                 .antMatchers("/swagger-ui.html", "/webjars/**", "/images/**",
                         "/configuration/**", "/swagger-resources/**", "/v2/**").permitAll()
                 .antMatchers("/actuator/health/**").permitAll()

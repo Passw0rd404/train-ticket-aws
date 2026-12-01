@@ -8,6 +8,8 @@ image:
 
 env:
   SPRING_MAIN_ALLOW_CIRCULAR_REFERENCES: "true"
+  SPRING_RABBITMQ_PORT: "5671"
+  SPRING_RABBITMQ_SSL_ENABLED: "true"
 
 resources:
   requests:
@@ -24,6 +26,14 @@ mysql:
       kind: ClusterSecretStore
       name: ts-mysql
     key: production/mysql
+
+rabbitmq:
+  enabled: true
+  externalSecret:
+    store:
+      kind: ClusterSecretStore
+      name: ts-rabbitmq
+    key: production/rabbitmq
 
 externalSecrets:
   email:
@@ -42,10 +52,6 @@ networkPolicy:
   allowFrom:
     - name: ts-cancel-service
       namespace: tt-no-secrets
-    - name: traefik
-      namespace: traefik
 
 httpRoute:
-  enabled: true
-  paths:
-    - value: /api/v1/notifyservice
+  enabled: false

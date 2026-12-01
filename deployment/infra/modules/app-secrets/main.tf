@@ -140,3 +140,21 @@ resource "aws_secretsmanager_secret_version" "grafana_prom_read" {
     basic_auth = base64encode("${var.grafana_prometheus_username}:${var.grafana_prom_read_token}")
   })
 }
+
+resource "random_password" "jwt_secret" {
+  length  = 64
+  special = false
+}
+
+resource "aws_secretsmanager_secret" "jwt" {
+  name                    = "${var.prefix}/jwt"
+  description             = "Shared HS256 JWT signing/verification secret for Train Ticket services"
+  recovery_window_in_days = var.recovery_window_in_days
+}
+
+resource "aws_secretsmanager_secret_version" "jwt" {
+  secret_id = aws_secretsmanager_secret.jwt.id
+  secret_string = jsonencode({
+    secret = random_password.jwt_secret.result
+  })
+}

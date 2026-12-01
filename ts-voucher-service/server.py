@@ -1,117 +1,143 @@
 #coding:utf-8
-import tornado.ioloop
-import tornado.web
 import json
 import os
-import pymysql
-import urllib
 import urllib.request
+
+import jwt
+import pymysql
+import tornado.ioloop
+import tornado.web
+
 from feature_flag_service import FeatureFlagService
 
 mysql_config = {}
 feature_flag_service = FeatureFlagService()
 
+
+def verify_jwt_header(handler):
+    auth = handler.request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer "):
+        handler.set_status(401)
+        handler.write(json.dumps({"msg": "Missing or invalid Authorization header"}))
+        return None
+    token = auth[7:].strip()
+    secret = os.getenv("JWT_SECRET", "")
+    if not secret:
+        handler.set_status(500)
+        handler.write(json.dumps({"msg": "JWT configuration missing"}))
+        return None
+    try:
+        jwt.decode(token, secret, algorithms=["HS256"])
+    except jwt.PyJWTError:
+        handler.set_status(401)
+        handler.write(json.dumps({"msg": "Invalid or expired token"}))
+        return None
+    return auth
+
+
 class GetVoucherHandler(tornado.web.RequestHandler):
 
     def post(self, *args, **kwargs):
-        #Analyze the data transferred: order id and model indicator (0 stands for ordinary, 1 stands for bullet trains and high-speed trains)
+        auth_header = verify_jwt_header(self)
+        if not auth_header:
+            return
+
         data = json.loads(self.request.body)
         orderId = data["orderId"]
-        type = data["type"]
+        order_type = data["type"]
 
-        #Query for the existence of a corresponding credential based on the order id
         queryVoucher = self.fetchVoucherByOrderId(orderId)
 
-        if(queryVoucher == None):
-            #Request the order details based on the order id
-            orderResult = self.queryOrderByIdAndType(orderId,type)
-            order = orderResult['data']
+        if queryVoucher is None:
+            orderResult = self.queryOrderByIdAndType(orderId, order_type, auth_header)
+            order = orderResult["data"]
 
-            # jsonStr = json.dumps(orderResult)
-            # self.write(jsonStr)
-
-            #Insert vouchers table into a voucher
             global mysql_config
             conn = pymysql.connect(**mysql_config)
             cur = conn.cursor()
-            #Insert statement
-            sql = 'INSERT INTO voucher (order_id,travelDate,travelTime,contactName,trainNumber,seatClass,seatNumber,startStation,destStation,price)VALUES(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)'
+            sql = (
+                "INSERT INTO voucher "
+                "(order_id,travelDate,travelTime,contactName,trainNumber,seatClass,seatNumber,startStation,destStation,price)"
+                "VALUES(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+            )
             try:
-                cur.execute(sql,(order['id'],order['travelDate'],order['travelTime'],order['contactsName'],order['trainNumber'],order['seatClass'],order['seatNumber'],order['from'],order['to'],order['price']))
+                cur.execute(
+                    sql,
+                    (
+                        order["id"],
+                        order["travelDate"],
+                        order["travelTime"],
+                        order["contactsName"],
+                        order["trainNumber"],
+                        order["seatClass"],
+                        order["seatNumber"],
+                        order["from"],
+                        order["to"],
+                        order["price"],
+                    ),
+                )
                 conn.commit()
             finally:
                 conn.close()
-            #Query again to get the credential information just inserted
             self.write(self.fetchVoucherByOrderId(orderId))
         else:
             self.write(queryVoucher)
 
-    def queryOrderByIdAndType(self,orderId,type):
-        type = int(type)
-        #ordinary train
-        order_url = 'http://ts-order-service.tt-mysql.svc.cluster.local:12031'
-        order_other_url = 'http://ts-order-other-service.tt-mysql.svc.cluster.local:12032'
-        if(os.getenv("ORDER_SERVICE_URL") is not None):
-            order_url = os.getenv("ORDER_SERVICE_URL")
+    def queryOrderByIdAndType(self, orderId, order_type, auth_header):
+        order_type = int(order_type)
+        order_url = os.getenv("ORDER_SERVICE_URL") or "http://ts-order-service.tt-mysql.svc.cluster.local:12031"
+        order_other_url = os.getenv("ORDER_OTHER_SERVICE_URL") or "http://ts-order-other-service.tt-mysql.svc.cluster.local:12032"
 
-        if(os.getenv("ORDER_OTHER_SERVICE_URL") is not None):
-            order_other_url = os.getenv("ORDER_OTHER_SERVICE_URL")
-
-        if(type == 0):
-            url=order_other_url + '/api/v1/orderOtherService/orderOther/' + orderId
+        if order_type == 0:
+            url = order_other_url + "/api/v1/orderOtherService/orderOther/" + orderId
         else:
-            url=order_url + '/api/v1/orderservice/order/'+orderId
-        header_dict = {'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; Trident/7.0; rv:11.0) like Gecko',"Content-Type": "application/json"}
-        req = urllib.request.Request(url=url,headers=header_dict)# Generate the full data for the page request
-        response = urllib.request.urlopen(req)# Send page request
-        return json.loads(response.read())# Gets the page information returned by the server
+            url = order_url + "/api/v1/orderservice/order/" + orderId
+        header_dict = {
+            "Content-Type": "application/json",
+            "Authorization": auth_header,
+        }
+        req = urllib.request.Request(url=url, headers=header_dict)
+        response = urllib.request.urlopen(req, timeout=10)
+        return json.loads(response.read())
 
-    def fetchVoucherByOrderId(self,orderId):
-        #Check the voucher for reimbursement for orderId from the voucher table
+    def fetchVoucherByOrderId(self, orderId):
         global mysql_config
-        #query statement
-        sql = 'SELECT * FROM voucher where order_id = %s'
+        sql = "SELECT * FROM voucher where order_id = %s"
         if feature_flag_service.is_enabled("tt-feat-17"):
-            # MySQL requires an alias for the table produced by a nested SELECT.
-            sql = 'SELECT * FROM (SELECT * FROM voucher where order_id = %s)'
+            sql = "SELECT * FROM (SELECT * FROM voucher where order_id = %s)"
         conn = pymysql.connect(**mysql_config)
         try:
             cur = conn.cursor()
-            cur.execute(sql,(orderId,))
+            cur.execute(sql, (orderId,))
             voucher = cur.fetchone()
             conn.commit()
-            #Build return data
-            if(cur.rowcount < 1):
+            if cur.rowcount < 1:
                 return None
-            else:
-                voucherData = {}
-                voucherData['voucher_id'] = voucher[0]
-                voucherData['order_id'] = voucher[1]
-                voucherData['travelDate'] = voucher[2]
-                voucherData['contactName'] = voucher[4]
-                voucherData['train_number'] = voucher[5]
-                voucherData['seat_number'] = voucher[7]
-                voucherData['start_station'] = voucher[8]
-                voucherData['dest_station'] = voucher[9]
-                voucherData['price'] = voucher[10]
-                jsonStr = json.dumps(voucherData)
-                print(jsonStr)
-                return jsonStr
+            voucherData = {
+                "voucher_id": voucher[0],
+                "order_id": voucher[1],
+                "travelDate": voucher[2],
+                "contactName": voucher[4],
+                "train_number": voucher[5],
+                "seat_number": voucher[7],
+                "start_station": voucher[8],
+                "dest_station": voucher[9],
+                "price": voucher[10],
+            }
+            return json.dumps(voucherData)
         finally:
             conn.close()
+
 
 def make_app():
     return tornado.web.Application([
         (r"/getVoucher", GetVoucherHandler)
     ])
 
+
 def initDatabase():
-    # Create a connection
-    print(mysql_config)
     connect = pymysql.connect(**mysql_config)
     cur = connect.cursor()
-
-    #Create the table
     sql = """
     CREATE TABLE if not exists voucher (
     voucher_id INT NOT NULL AUTO_INCREMENT,
@@ -132,35 +158,19 @@ def initDatabase():
     finally:
         connect.close()
 
+
 def initMysqlConfig():
     global mysql_config
-    host = "ts-voucher-mysql"
-    port = 3306
-    user = "root"
-    password = "Abcd1234#"
-    db = "ts-voucher-mysql"
-    if(os.getenv("VOUCHER_MYSQL_HOST") is not None):
-        host = os.getenv("VOUCHER_MYSQL_HOST")
-    if(os.getenv("VOUCHER_MYSQL_PORT") is not None):
-        port = int(os.getenv("VOUCHER_MYSQL_PORT"))
-    if(os.getenv("VOUCHER_MYSQL_USER") is not None):
-        user = os.getenv("VOUCHER_MYSQL_USER")
-    if(os.getenv("VOUCHER_MYSQL_PASSWORD") is not None):
-        password = os.getenv("VOUCHER_MYSQL_PASSWORD")
-    if(os.getenv("VOUCHER_MYSQL_DATABASE") is not None):
-        db = os.getenv("VOUCHER_MYSQL_DATABASE")
-
     mysql_config = {
-        'host': host,
-        'port': port,
-        'user': user,
-        'password': password,
-        'db': db
+        "host": os.getenv("VOUCHER_MYSQL_HOST", "localhost"),
+        "port": int(os.getenv("VOUCHER_MYSQL_PORT", "3306")),
+        "user": os.getenv("VOUCHER_MYSQL_USER", "tsapp"),
+        "password": os.getenv("VOUCHER_MYSQL_PASSWORD", ""),
+        "db": os.getenv("VOUCHER_MYSQL_DATABASE", "ts"),
     }
 
 
 if __name__ == "__main__":
-    #Create database and tables
     initMysqlConfig()
     initDatabase()
     app = make_app()

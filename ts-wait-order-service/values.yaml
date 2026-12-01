@@ -28,10 +28,6 @@ mysql:
 networkPolicy:
   enabled: true
   allowFrom:
-    - name: traefik
-      namespace: traefik
 
 httpRoute:
-  enabled: true
-  paths:
-    - value: /api/v1/waitorderservice
+  enabled: false

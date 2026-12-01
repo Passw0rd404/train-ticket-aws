@@ -13,7 +13,7 @@ spec:
     targetRevision: main
     path: deployment/charts/karpenter/config
   destination:
-    server: https://kubernetes.default.svc
+    name: in-cluster
     namespace: karpenter
   syncPolicy:
     automated:
@@ -21,3 +21,9 @@ spec:
       selfHeal: true
     syncOptions:
       - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 5m

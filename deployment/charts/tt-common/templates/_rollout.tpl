@@ -78,10 +78,9 @@ spec:
       {{- if hasKey .Values "terminationGracePeriodSeconds" }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
-      {{- with (.Values.podSecurityContext | default $g.podSecurityContext) }}
+      {{- $podSec := mergeOverwrite (dict "runAsNonRoot" true "seccompProfile" (dict "type" "RuntimeDefault")) ($g.podSecurityContext | default dict) (.Values.podSecurityContext | default dict) }}
       securityContext:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- toYaml $podSec | nindent 8 }}
       {{- with .Values.initContainers }}
       initContainers:
         {{- toYaml . | nindent 8 }}
@@ -130,10 +129,9 @@ spec:
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with (.Values.securityContext | default $g.securityContext) }}
+          {{- $ctrSec := mergeOverwrite (dict "allowPrivilegeEscalation" false "capabilities" (dict "drop" (list "ALL"))) ($g.securityContext | default dict) (.Values.securityContext | default dict) }}
           securityContext:
-            {{- toYaml . | nindent 12 }}
-          {{- end }}
+            {{- toYaml $ctrSec | nindent 12 }}
           {{- with .Values.lifecycle }}
           lifecycle:
             {{- toYaml . | nindent 12 }}

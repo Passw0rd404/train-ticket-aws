@@ -3,6 +3,7 @@
 {{- define "tt-common.externalsecrets" -}}
 {{- $m := .Values.mysql | default dict -}}
 {{- $r := .Values.rabbitmq | default dict -}}
+{{- $j := .Values.jwt | default dict -}}
 {{- if $m.enabled }}
 {{- $es := $m.externalSecret | default dict }}
 {{- $store := $es.store | default dict }}
@@ -62,5 +63,27 @@ spec:
         key: {{ $key }}
         property: password
     {{- end }}
+{{- end }}
+{{- if ne (toString $j.enabled) "false" }}
+{{- $es := $j.externalSecret | default dict }}
+{{- $store := $es.store | default dict }}
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  {{- include "tt-common.metadata" (dict "ctx" . "name" (include "tt-common.jwtSecretName" .)) | nindent 2 }}
+spec:
+  refreshInterval: {{ $es.refreshInterval | default "1h" }}
+  secretStoreRef:
+    kind: {{ $store.kind | default "ClusterSecretStore" }}
+    name: {{ $store.name | default "ts-jwt" }}
+  target:
+    name: {{ include "tt-common.jwtSecretName" . }}
+    creationPolicy: Owner
+  data:
+    - secretKey: JWT_SECRET
+      remoteRef:
+        key: {{ $es.key | default "production/jwt" }}
+        property: {{ $es.property | default "secret" }}
 {{- end }}
 {{- end -}}

@@ -21,6 +21,7 @@ env:
 {{- $g := .Values.global | default dict -}}
 {{- $m := .Values.mysql | default dict -}}
 {{- $r := .Values.rabbitmq | default dict -}}
+{{- $j := .Values.jwt | default dict -}}
 {{- $fullname := include "tt-common.fullname" . -}}
 {{- $items := concat ($g.envFrom | default list) (.Values.envFrom | default list) -}}
 {{- if $m.enabled -}}
@@ -28,6 +29,9 @@ env:
 {{- end -}}
 {{- if $r.enabled -}}
 {{- $items = append $items (dict "secretRef" (dict "name" (include "tt-common.rabbitmqSecretName" .))) -}}
+{{- end -}}
+{{- if ne (toString $j.enabled) "false" -}}
+{{- $items = append $items (dict "secretRef" (dict "name" (include "tt-common.jwtSecretName" .))) -}}
 {{- end -}}
 {{- range $key, $es := (.Values.externalSecrets | default dict) -}}
 {{- if ne (toString $es.envFrom) "false" -}}

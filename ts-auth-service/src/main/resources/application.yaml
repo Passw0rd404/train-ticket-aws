@@ -4,9 +4,9 @@ spring:
   application:
     name: ts-auth-service
   datasource:
-    url: jdbc:mysql://${AUTH_MYSQL_HOST:ts-auth-mysql}:${AUTH_MYSQL_PORT:3306}/${AUTH_MYSQL_DATABASE:ts-auth-mysql}?useSSL=false
-    username: ${AUTH_MYSQL_USER:root}
-    password: ${AUTH_MYSQL_PASSWORD:Abcd1234#}
+    url: jdbc:mysql://${AUTH_MYSQL_HOST:localhost}:${AUTH_MYSQL_PORT:3306}/${AUTH_MYSQL_DATABASE:ts-auth-mysql}?useSSL=false
+    username: ${AUTH_MYSQL_USER:tsapp}
+    password: ${AUTH_MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

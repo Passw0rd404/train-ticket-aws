@@ -13,7 +13,7 @@ spec:
     targetRevision: main
     path: deployment/charts/kyverno/config
   destination:
-    server: https://kubernetes.default.svc
+    name: in-cluster
     namespace: kyverno
   syncPolicy:
     automated:
@@ -22,3 +22,9 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 5m

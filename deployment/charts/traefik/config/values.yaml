@@ -1,5 +1,5 @@
 hostname: api.abdullahsameh.tech
-allowedOrigin: https://dev.abdullahsameh.tech
+allowedOrigin: https://aws.abdullahsameh.tech
 
 gatewayClassName: traefik
 gatewayName: traefik-gateway

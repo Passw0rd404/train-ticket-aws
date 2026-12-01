@@ -17,6 +17,11 @@ terraform {
       version = "~> 4.20"
     }
 
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "~> 2.36"
+    }
+
     random = {
       source  = "hashicorp/random"
       version = "~> 3.6"
@@ -45,9 +50,21 @@ provider "aws" {
 
 provider "cloudflare" {}
 
+provider "kubernetes" {
+  host                   = module.eks.cluster_endpoint
+  cluster_ca_certificate = base64decode(module.eks.cluster_certificate_authority_data)
+
+  exec {
+    api_version = "client.authentication.k8s.io/v1beta1"
+    command     = "aws"
+    args        = ["eks", "get-token", "--cluster-name", module.eks.cluster_name, "--region", var.region]
+  }
+}
+
 provider "grafana" {
   alias                     = "cloud"
   cloud_access_policy_token = var.grafana_cloud_access_policy_token
+  cloud_provider_url        = var.grafana_cloud_provider_api_url
 }
 
 provider "grafana" {
@@ -211,7 +228,13 @@ module "eso" {
 
   roles = {
     "tt-eso-mysql" = {
-      secret_arns = [module.app_secrets.mysql_arn, module.app_secrets.mysql_bootstrap_arn]
+      secret_arns = [module.app_secrets.mysql_arn]
+    }
+    "tt-eso-mysql-bootstrap" = {
+      secret_arns = [module.app_secrets.mysql_bootstrap_arn]
+    }
+    "tt-eso-jwt" = {
+      secret_arns = [module.app_secrets.jwt_arn]
     }
     "tt-eso-rabbitmq" = {
       secret_arns = [module.app_secrets.rabbitmq_arn]
@@ -233,4 +256,51 @@ module "eso" {
       ]
     }
   }
+}
+
+resource "kubernetes_secret_v1" "argocd_local_cluster" {
+  count = var.enable_argocd ? 1 : 0
+
+  metadata {
+    name      = "local-cluster"
+    namespace = "argocd"
+    labels = {
+      "argocd.argoproj.io/secret-type" = "cluster"
+    }
+  }
+
+  data = {
+    name   = "in-cluster"
+    server = module.eks.cluster_arn
+  }
+
+  depends_on = [module.argocd]
+}
+
+resource "terraform_data" "argocd_bootstrap" {
+  count = var.enable_argocd && var.bootstrap_argocd_manifests ? 1 : 0
+
+  triggers_replace = {
+    cluster_name = module.eks.cluster_name
+    projects_sha = filesha256("${path.module}/../../argocd/projects.yaml")
+    root_sha     = filesha256("${path.module}/../../argocd/root.yaml")
+  }
+
+  provisioner "local-exec" {
+    interpreter = ["/bin/bash", "-euo", "pipefail", "-c"]
+    command     = <<-EOT
+      aws eks update-kubeconfig --name "${module.eks.cluster_name}" --region "${var.region}"
+      for i in $(seq 1 30); do
+        if kubectl get crd appprojects.argoproj.io applications.argoproj.io >/dev/null 2>&1; then
+          break
+        fi
+        echo "Waiting for Argo CD CRDs ($i/30)..."
+        sleep 10
+      done
+      kubectl apply -f "${path.module}/../../argocd/projects.yaml"
+      kubectl apply -f "${path.module}/../../argocd/root.yaml"
+    EOT
+  }
+
+  depends_on = [kubernetes_secret_v1.argocd_local_cluster]
 }

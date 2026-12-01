@@ -206,6 +206,7 @@ function addListenerToAllOfficeTable(){
                 type: "post",
                 url: "/office/updateOffice",
                 contentType: "application/json",
+                headers: { "Authorization": "Bearer " + sessionStorage.getItem("client_token") },
                 dataType: "json",
                 data:data,
                 xhrFields: {
@@ -242,6 +243,7 @@ function addListenerToAllOfficeTable(){
                 type: "post",
                 url: "/office/deleteOffice",
                 contentType: "application/json",
+                headers: { "Authorization": "Bearer " + sessionStorage.getItem("client_token") },
                 dataType: "json",
                 data:data,
                 xhrFields: {
@@ -286,6 +288,7 @@ function createOffice(){
             type: "post",
             url: "/office/addOffice",
             contentType: "application/json",
+                headers: { "Authorization": "Bearer " + sessionStorage.getItem("client_token") },
             dataType: "json",
             data: data,
             xhrFields: {

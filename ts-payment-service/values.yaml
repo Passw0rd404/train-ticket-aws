@@ -28,12 +28,8 @@ mysql:
 networkPolicy:
   enabled: true
   allowFrom:
-    - name: traefik
-      namespace: traefik
     - name: ts-inside-payment-service
       namespace: tt-mysql
 
 httpRoute:
-  enabled: true
-  paths:
-    - value: /api/v1/paymentservice
+  enabled: false

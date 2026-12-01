@@ -49,4 +49,6 @@ crash.*.log
 
 # Terraform variable files (may contain secrets)
 *.tfvars
+!deployment/infra/dev/terraform.tfvars
 *.tfvars.json
+SECURITY_REVIEW.md

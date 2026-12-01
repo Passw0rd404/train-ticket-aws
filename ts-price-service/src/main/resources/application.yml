@@ -2,9 +2,9 @@ spring:
   application:
     name: ts-price-service
   datasource:
-    url: jdbc:mysql://${PRICE_MYSQL_HOST:10.176.122.1}:${PRICE_MYSQL_PORT:3306}/${PRICE_MYSQL_DATABASE:ts}?useSSL=false
-    username: ${PRICE_MYSQL_USER:root}
-    password: ${PRICE_MYSQL_PASSWORD:Abcd1234#}
+    url: jdbc:mysql://${PRICE_MYSQL_HOST:localhost}:${PRICE_MYSQL_PORT:3306}/${PRICE_MYSQL_DATABASE:ts}?useSSL=false
+    username: ${PRICE_MYSQL_USER:tsapp}
+    password: ${PRICE_MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

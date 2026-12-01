@@ -6,3 +6,4 @@ output "notification_arn" { value = aws_secretsmanager_secret.notification.arn }
 output "cloudflare_arn" { value = aws_secretsmanager_secret.cloudflare.arn }
 output "grafana_arn" { value = aws_secretsmanager_secret.grafana.arn }
 output "grafana_prom_read_arn" { value = aws_secretsmanager_secret.grafana_prom_read.arn }
+output "jwt_arn" { value = aws_secretsmanager_secret.jwt.arn }

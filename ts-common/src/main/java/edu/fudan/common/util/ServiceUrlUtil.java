@@ -35,8 +35,8 @@ public final class ServiceUrlUtil {
         urls.put("ts-order-other-service", "http://ts-order-other-service.tt-mysql.svc.cluster.local:12032");
         urls.put("ts-order-service", "http://ts-order-service.tt-mysql.svc.cluster.local:12031");
         urls.put("ts-payment-service", "http://ts-payment-service.tt-mysql.svc.cluster.local:19001");
-        urls.put("ts-preserve-other-service", "http://ts-preserve-other-service.tt-no-secrets.svc.cluster.local:14569");
-        urls.put("ts-preserve-service", "http://ts-preserve-service.tt-no-secrets.svc.cluster.local:14568");
+        urls.put("ts-preserve-other-service", "http://ts-preserve-other-service.tt-rabbitmq.svc.cluster.local:14569");
+        urls.put("ts-preserve-service", "http://ts-preserve-service.tt-rabbitmq.svc.cluster.local:14568");
         urls.put("ts-price-service", "http://ts-price-service.tt-mysql.svc.cluster.local:16579");
         urls.put("ts-rebook-service", "http://ts-rebook-service.tt-no-secrets.svc.cluster.local:18886");
         urls.put("ts-route-plan-service", "http://ts-route-plan-service.tt-no-secrets.svc.cluster.local:14578");

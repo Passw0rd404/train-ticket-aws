@@ -1,6 +1,6 @@
 name: ts-preserve-other-service
 port: 14569
-namespace: tt-no-secrets
+namespace: tt-rabbitmq
 
 image:
   registry: ghcr.io/passw0rd404
@@ -8,6 +8,8 @@ image:
 
 env:
   SPRING_MAIN_ALLOW_CIRCULAR_REFERENCES: "true"
+  SPRING_RABBITMQ_PORT: "5671"
+  SPRING_RABBITMQ_SSL_ENABLED: "true"
 
 resources:
   requests:
@@ -16,6 +18,14 @@ resources:
   limits:
     cpu: 500m
     memory: 2000Mi
+
+rabbitmq:
+  enabled: true
+  externalSecret:
+    store:
+      kind: ClusterSecretStore
+      name: ts-rabbitmq
+    key: production/rabbitmq
 
 networkPolicy:
   enabled: true

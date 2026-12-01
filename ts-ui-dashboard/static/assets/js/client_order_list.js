@@ -212,7 +212,7 @@ var appConsign = new Vue({
                     var data = JSON.stringify(rebookInfo);
                     $.ajax({
                         type: "post",
-                        url: "/api/v1/rebookservice/rebook ",
+                        url: "/api/v1/rebookservice/rebook",
                         contentType: "application/json",
                         headers: {"Authorization": "Bearer " + sessionStorage.getItem("client_token")},
                         dataType: "json",

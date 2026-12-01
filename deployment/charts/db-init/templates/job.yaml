@@ -3,6 +3,9 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: mysql-db-init
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
   backoffLimit: 10
   template:
@@ -34,8 +37,10 @@ spec:
               MYSQL_PWD="$ADMIN_PASSWORD" mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$ADMIN_USER" <<SQL
               CREATE DATABASE IF NOT EXISTS $MYSQL_DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
               CREATE USER IF NOT EXISTS '$APP_USER'@'%' IDENTIFIED BY '$APP_PASSWORD';
+              ALTER USER '$APP_USER'@'%' IDENTIFIED BY '$APP_PASSWORD';
               GRANT ALL PRIVILEGES ON $MYSQL_DATABASE.* TO '$APP_USER'@'%';
               CREATE USER IF NOT EXISTS '$READONLY_USER'@'%' IDENTIFIED BY '$READONLY_PASSWORD';
+              ALTER USER '$READONLY_USER'@'%' IDENTIFIED BY '$READONLY_PASSWORD';
               GRANT SELECT ON $MYSQL_DATABASE.* TO '$READONLY_USER'@'%';
               GRANT PROCESS, REPLICATION CLIENT ON *.* TO '$READONLY_USER'@'%';
               FLUSH PRIVILEGES;

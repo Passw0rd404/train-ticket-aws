@@ -19,7 +19,7 @@ spec:
       recurse: true
       exclude: root.yaml
   destination:
-    server: https://kubernetes.default.svc
+    name: in-cluster
     namespace: argocd
   syncPolicy:
     automated:

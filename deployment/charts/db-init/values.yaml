@@ -6,6 +6,6 @@ image:
 externalSecret:
   store:
     kind: ClusterSecretStore
-    name: ts-mysql
+    name: ts-mysql-bootstrap
   key: production/mysql-bootstrap
   refreshInterval: 1h

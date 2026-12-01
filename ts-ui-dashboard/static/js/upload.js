@@ -103,6 +103,7 @@ new Vue({
             return await $.ajax({
                 url: "/api/v1/avatar",
                 type: 'POST',
+                headers: { "Authorization": "Bearer " + sessionStorage.getItem("client_token") },
                 data: JSON.stringify({
                     "img": data
                 }),

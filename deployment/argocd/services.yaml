@@ -20,6 +20,8 @@ spec:
   template:
     metadata:
       name: '{{ .name }}'
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
       labels:
         app.kubernetes.io/part-of: train-ticket
     spec:
@@ -36,7 +38,7 @@ spec:
           targetRevision: main
           ref: values
       destination:
-        server: https://kubernetes.default.svc
+        name: in-cluster
         namespace: '{{ .namespace }}'
       syncPolicy:
         automated:

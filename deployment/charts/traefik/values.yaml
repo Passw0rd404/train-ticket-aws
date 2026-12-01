@@ -9,7 +9,7 @@ global:
   sendAnonymousUsage: false
 
 deployment:
-  replicas: 1
+  replicas: 2
   # Matches tt-common _networkpolicy.tpl (app: traefik in namespace: traefik)
   podLabels:
     app: traefik
@@ -36,6 +36,8 @@ ports:
   metrics:
     port: 9100
     exposedPort: 9100
+    expose:
+      default: true
     protocol: TCP
 
 providers:

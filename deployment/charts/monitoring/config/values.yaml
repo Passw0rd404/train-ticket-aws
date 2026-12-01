@@ -10,3 +10,4 @@ appNamespaces:
   - tt-no-secrets
   - tt-mysql-rabbitmq
   - tt-notification
+  - tt-rabbitmq

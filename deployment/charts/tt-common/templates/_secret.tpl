@@ -6,6 +6,10 @@
 {{- printf "%s-rabbitmq" (include "tt-common.fullname" .) -}}
 {{- end -}}
 
+{{- define "tt-common.jwtSecretName" -}}
+{{- printf "%s-jwt" (include "tt-common.fullname" .) -}}
+{{- end -}}
+
 {{/* ORDER_MYSQL_ style prefix derived from the service name (ts-order-service -> ORDER_MYSQL_) */}}
 {{- define "tt-common.mysqlPrefix" -}}
 {{- $m := .Values.mysql | default dict -}}

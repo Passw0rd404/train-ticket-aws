@@ -13,11 +13,17 @@ spec:
     targetRevision: main
     path: deployment/charts/db-init
   destination:
-    server: https://kubernetes.default.svc
-    namespace: tt-mysql
+    name: in-cluster
+    namespace: tt-db-init
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 5m

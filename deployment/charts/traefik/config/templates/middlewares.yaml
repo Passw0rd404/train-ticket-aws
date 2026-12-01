@@ -28,7 +28,11 @@ spec:
       - PATCH
       - OPTIONS
     accessControlAllowHeaders:
-      - "*"
+      - Authorization
+      - Content-Type
+      - Accept
+      - Origin
+      - X-Requested-With
     accessControlAllowCredentials: true
     accessControlMaxAge: 86400
     addVaryHeader: true

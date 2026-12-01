@@ -36,5 +36,4 @@ networkPolicy:
 httpRoute:
   enabled: true
   paths:
-    - value: /api/v1/auth
     - value: /api/v1/users

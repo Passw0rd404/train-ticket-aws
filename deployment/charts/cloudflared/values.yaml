@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: cloudflare/cloudflared
-  tag: latest
+  tag: "2026.10.3"
   pullPolicy: IfNotPresent
 
 externalSecret:

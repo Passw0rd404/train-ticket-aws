@@ -33,7 +33,7 @@ networkPolicy:
     - name: traefik
       namespace: traefik
     - name: ts-preserve-other-service
-      namespace: tt-no-secrets
+      namespace: tt-rabbitmq
     - name: ts-rebook-service
       namespace: tt-no-secrets
     - name: ts-route-plan-service

@@ -17,17 +17,9 @@ resources:
 networkPolicy:
   enabled: true
   allowFrom:
-    - name: traefik
-      namespace: traefik
 
 httpRoute:
-  enabled: true
-  paths:
-    - value: /api/v1/newsservice
-  urlRewrite:
-    path:
-      type: ReplacePrefixMatch
-      replacePrefixMatch: /
+  enabled: false
 
 readinessProbe:
   type: http
@@ -35,3 +27,6 @@ readinessProbe:
 livenessProbe:
   type: http
   path: /
+
+jwt:
+  enabled: false

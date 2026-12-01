@@ -6,9 +6,9 @@ spring:
   application:
     name: ts-order-service
   datasource:
-    url: jdbc:mysql://${ORDER_MYSQL_HOST:10.176.122.1}:${ORDER_MYSQL_PORT:3306}/${ORDER_MYSQL_DATABASE:ts}?useSSL=false
-    username: ${ORDER_MYSQL_USER:root}
-    password: ${ORDER_MYSQL_PASSWORD:Abcd1234#}
+    url: jdbc:mysql://${ORDER_MYSQL_HOST:localhost}:${ORDER_MYSQL_PORT:3306}/${ORDER_MYSQL_DATABASE:ts}?useSSL=false
+    username: ${ORDER_MYSQL_USER:tsapp}
+    password: ${ORDER_MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

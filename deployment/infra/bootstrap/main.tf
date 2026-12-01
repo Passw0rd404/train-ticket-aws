@@ -44,8 +44,6 @@ locals {
   subject_main = [
     "repo:${local.owner}/${local.repo}:ref:refs/heads/main",
     "repo:${local.owner}@*/${local.repo}@*:ref:refs/heads/main",
-    "repo:${local.owner}/${local.repo}:ref:refs/heads/master",
-    "repo:${local.owner}@*/${local.repo}@*:ref:refs/heads/master",
   ]
 }
 
@@ -130,4 +128,28 @@ output "terraform_role_arn" {
 
 output "tfstate_bucket" {
   value = aws_s3_bucket.tfstate.bucket
+}
+
+resource "aws_s3_bucket_policy" "tfstate_tls_only" {
+  bucket = aws_s3_bucket.tfstate.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "DenyInsecureTransport"
+      Effect    = "Deny"
+      Principal = "*"
+      Action    = "s3:*"
+      Resource = [
+        aws_s3_bucket.tfstate.arn,
+        "${aws_s3_bucket.tfstate.arn}/*",
+      ]
+      Condition = {
+        Bool = { "aws:SecureTransport" = "false" }
+      }
+    }]
+  })
+}
+
+output "oidc_provider_arn" {
+  value = aws_iam_openid_connect_provider.github.arn
 }

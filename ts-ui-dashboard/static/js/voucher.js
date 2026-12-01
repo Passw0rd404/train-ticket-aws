@@ -25,6 +25,7 @@ function onLoadBody(){
         type: "post",
         url: "/getVoucher",
         contentType: "application/json",
+        headers: { "Authorization": "Bearer " + sessionStorage.getItem("client_token") },
         dataType: "json",
         data:data,
         success: function(result){

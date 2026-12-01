@@ -32,10 +32,6 @@ networkPolicy:
       namespace: tt-mysql
     - name: ts-food-service
       namespace: tt-mysql-rabbitmq
-    - name: traefik
-      namespace: traefik
 
 httpRoute:
-  enabled: true
-  paths:
-    - value: /api/v1/stationfoodservice
+  enabled: false

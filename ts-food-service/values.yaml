@@ -41,9 +41,9 @@ networkPolicy:
     - name: traefik
       namespace: traefik
     - name: ts-preserve-other-service
-      namespace: tt-no-secrets
+      namespace: tt-rabbitmq
     - name: ts-preserve-service
-      namespace: tt-no-secrets
+      namespace: tt-rabbitmq
 
 httpRoute:
   enabled: true

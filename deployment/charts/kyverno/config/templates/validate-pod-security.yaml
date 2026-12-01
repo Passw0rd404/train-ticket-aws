@@ -33,7 +33,7 @@ spec:
         object.spec.?initContainers.orValue([]).all(c, !c.?securityContext.?privileged.orValue(false))
     - message: "Only approved registries/images (ghcr.io/passw0rd404/*, mysql:8.4, traefik, cloudflare/cloudflared) are allowed."
       expression: >-
-        object.spec.containers.all(c,
+        (object.spec.containers + object.spec.?initContainers.orValue([])).all(c,
           c.image.startsWith("{{ .Values.ghcrPrefix }}") ||
           c.image.startsWith("mysql:8.4") ||
           c.image.startsWith("docker.io/library/mysql:8.4") ||

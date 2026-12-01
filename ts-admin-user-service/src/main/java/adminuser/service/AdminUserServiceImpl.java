@@ -38,7 +38,9 @@ public class AdminUserServiceImpl implements AdminUserService {
 
     @Override
     public Response getAllUsers(HttpHeaders headers) {
-        HttpEntity requestEntity = new HttpEntity(null);
+        HttpHeaders newHeaders = new HttpHeaders();
+        newHeaders.set(HttpHeaders.AUTHORIZATION, headers.getFirst(HttpHeaders.AUTHORIZATION));
+        HttpEntity requestEntity = new HttpEntity(newHeaders);
         String user_service_url = getServiceUrl("ts-user-service");
         String USER_SERVICE_IP_URI = user_service_url + "/api/v1/userservice/users";
         ResponseEntity<Response<List<User>>> re = restTemplate.exchange(

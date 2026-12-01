@@ -20,12 +20,8 @@ resources:
 networkPolicy:
   enabled: true
   allowFrom:
-    - name: traefik
-      namespace: traefik
     - name: ts-travel-plan-service
       namespace: tt-no-secrets
 
 httpRoute:
-  enabled: true
-  paths:
-    - value: /api/v1/routeplanservice
+  enabled: false

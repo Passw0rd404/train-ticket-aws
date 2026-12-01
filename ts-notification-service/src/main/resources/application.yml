@@ -6,10 +6,10 @@ spring:
   application:
     name: ts-notification-service
   mail:
-    host: smtp.163.com
+    host: ${email_host:smtp.gmail.com}
     port: 465
     username: ${email_address:trainticket_notify@163.com}
-    password: ${email_password:GZKSCXHBOLKMCLDQ}
+    password: ${email_password:}
     properties:
       mail:
         smtp:
@@ -20,9 +20,9 @@ spring:
             enable: true
             required: true
   datasource:
-    url: jdbc:mysql://${NOTIFICATION_MYSQL_HOST:ts-notification-mysql}:${NOTIFICATION_MYSQL_PORT:3306}/${NOTIFICATION_MYSQL_DATABASE:ts-notification-mysql}?useSSL=false
-    username: ${NOTIFICATION_MYSQL_USER:root}
-    password: ${NOTIFICATION_MYSQL_PASSWORD:root}
+    url: jdbc:mysql://${NOTIFICATION_MYSQL_HOST:localhost}:${NOTIFICATION_MYSQL_PORT:3306}/${NOTIFICATION_MYSQL_DATABASE:ts-notification-mysql}?useSSL=false
+    username: ${NOTIFICATION_MYSQL_USER:tsapp}
+    password: ${NOTIFICATION_MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

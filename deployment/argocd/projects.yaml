@@ -1,7 +1,6 @@
 # Two projects. Only "platform" may create cluster-wide things (namespaces, secret stores, operators).
 # The services live in "train-ticket", which cannot touch namespaces or ClusterSecretStores,
 # so nobody who only edits a service can change the secret-access labels.
-# Apply this file once by hand before root.yaml (root belongs to the platform project).
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -11,6 +10,8 @@ metadata:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
   description: Cluster add-ons (operators, namespaces, secret stores). Platform changes only.
+  sourceNamespaces:
+    - argocd
   sourceRepos:
     - https://github.com/Passw0rd404/train-ticket-aws.git
     - https://argoproj.github.io/argo-helm
@@ -22,7 +23,7 @@ spec:
     - https://grafana.github.io/helm-charts
     - https://github.com/kubernetes-sigs/gateway-api.git
   destinations:
-    - server: https://kubernetes.default.svc
+    - name: in-cluster
       namespace: "*"
   clusterResourceWhitelist:
     - group: "*"
@@ -36,17 +37,21 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
-  description: The Train Ticket services. Namespaced resources only, in the 4 service namespaces.
+  description: The Train Ticket services. Namespaced resources only, in the 5 service namespaces.
+  sourceNamespaces:
+    - argocd
   sourceRepos:
     - https://github.com/Passw0rd404/train-ticket-aws.git
   destinations:
-    - server: https://kubernetes.default.svc
+    - name: in-cluster
       namespace: tt-mysql-rabbitmq
-    - server: https://kubernetes.default.svc
+    - name: in-cluster
       namespace: tt-mysql
-    - server: https://kubernetes.default.svc
+    - name: in-cluster
       namespace: tt-notification
-    - server: https://kubernetes.default.svc
+    - name: in-cluster
+      namespace: tt-rabbitmq
+    - name: in-cluster
       namespace: tt-no-secrets
   clusterResourceWhitelist: []
   namespaceResourceWhitelist:

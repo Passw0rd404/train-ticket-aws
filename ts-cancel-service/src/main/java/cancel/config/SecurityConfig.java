@@ -66,7 +66,6 @@ public class SecurityConfig {
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                 .authorizeRequests()
-                .antMatchers("/api/v1/cancelservice/test/**").permitAll()  // Allow testing endpoints without auth
                 .antMatchers("/api/v1/cancelservice/**").hasAnyRole("ADMIN", "USER")
                 .antMatchers("/swagger-ui/**", "/v3/api-docs/**", "/webjars/**", "/images/**",
                         "/configuration/**", "/swagger-resources/**", "/v2/**").permitAll()

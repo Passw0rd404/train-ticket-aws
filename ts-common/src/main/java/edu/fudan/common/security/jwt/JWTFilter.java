@@ -1,5 +1,6 @@
 package edu.fudan.common.security.jwt;
 
+import edu.fudan.common.exception.TokenException;
 import io.jsonwebtoken.JwtException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -11,21 +12,15 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-/**
- * @author fdse
- */
 public class JWTFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, FilterChain filterChain) throws ServletException, IOException {
-
         try {
-            Authentication authentication =
-                    JWTUtil.
-                            getJWTAuthentication(httpServletRequest);
+            Authentication authentication = JWTUtil.getJWTAuthentication(httpServletRequest);
             SecurityContextHolder.getContext().setAuthentication(authentication);
             filterChain.doFilter(httpServletRequest, httpServletResponse);
-        } catch (JwtException e) {
+        } catch (JwtException | TokenException e) {
             httpServletResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         }
     }

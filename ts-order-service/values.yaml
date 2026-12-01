@@ -39,7 +39,7 @@ networkPolicy:
     - name: ts-inside-payment-service
       namespace: tt-mysql
     - name: ts-preserve-service
-      namespace: tt-no-secrets
+      namespace: tt-rabbitmq
     - name: ts-rebook-service
       namespace: tt-no-secrets
     - name: ts-seat-service

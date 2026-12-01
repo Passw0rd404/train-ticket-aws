@@ -81,6 +81,7 @@ resource "aws_cloudwatch_metric_alarm" "mq_disk_low" {
   threshold           = 2147483648 # 2 GiB -> low disk watermark blocks publishers
   alarm_description   = "Amazon MQ RabbitMQ free disk < 2 GiB (publisher block risk)"
   dimensions          = { Broker = var.mq_broker_name }
+  treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]
   ok_actions          = [aws_sns_topic.alerts.arn]
 }
@@ -96,6 +97,7 @@ resource "aws_cloudwatch_metric_alarm" "mq_backlog_high" {
   threshold           = 500
   alarm_description   = "Amazon MQ RabbitMQ ready message backlog > 500"
   dimensions          = { Broker = var.mq_broker_name }
+  treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]
   ok_actions          = [aws_sns_topic.alerts.arn]
 }

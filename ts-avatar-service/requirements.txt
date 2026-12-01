@@ -12,3 +12,4 @@ Werkzeug==1.0.1
 opentelemetry-distro==0.54b1
 opentelemetry-exporter-otlp-proto-grpc==1.33.1
 opentelemetry-instrumentation-flask==0.54b1
+PyJWT==2.9.0

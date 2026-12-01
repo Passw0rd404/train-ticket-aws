@@ -6,9 +6,9 @@ spring:
   application:
     name: ts-travel-service
   datasource:
-    url: jdbc:mysql://${TRAVEL_MYSQL_HOST:ts-travel-mysql}:${TRAVEL_MYSQL_PORT:3306}/${TRAVEL_MYSQL_DATABASE:ts-travel-mysql}?useSSL=false
-    username: ${TRAVEL_MYSQL_USER:root}
-    password: ${TRAVEL_MYSQL_PASSWORD:root}
+    url: jdbc:mysql://${TRAVEL_MYSQL_HOST:localhost}:${TRAVEL_MYSQL_PORT:3306}/${TRAVEL_MYSQL_DATABASE:ts-travel-mysql}?useSSL=false
+    username: ${TRAVEL_MYSQL_USER:tsapp}
+    password: ${TRAVEL_MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

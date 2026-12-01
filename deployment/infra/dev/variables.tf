@@ -159,7 +159,7 @@ variable "pages_project_name" {
 
 variable "pages_domain" {
   type    = string
-  default = "dev.abdullahsameh.tech"
+  default = "aws.abdullahsameh.tech"
 }
 
 variable "traefik_service_url" {
@@ -219,8 +219,20 @@ variable "grafana_stack_slug" {
   type = string
 }
 
+variable "grafana_cloud_provider_api_url" {
+  description = "Grafana Cloud Provider API URL matching your stack region"
+  type        = string
+  default     = "https://cloud-provider-api-prod-eu-west-4.grafana.net"
+}
+
 variable "alert_email" {
   description = "Email address for Grafana and CloudWatch SNS alerts"
   type        = string
   default     = "mern01555206319@gmail.com"
+}
+
+variable "bootstrap_argocd_manifests" {
+  description = "Automatically register local-cluster and apply Argo CD projects.yaml + root.yaml during terraform apply"
+  type        = bool
+  default     = true
 }

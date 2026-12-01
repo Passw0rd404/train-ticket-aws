@@ -5,9 +5,9 @@ spring:
   application:
     name: ts-train-food-service
   datasource:
-    url: jdbc:mysql://${TRAIN_FOOD_MYSQL_HOST:ts-train-food-mysql}:${TRAIN_FOOD_MYSQL_PORT:3306}/${TRAIN_FOOD_MYSQL_DATABASE:ts-train-food-mysql}?useSSL=false
-    username: ${TRAIN_FOOD_MYSQL_USER:root}
-    password: ${TRAIN_FOOD_MYSQL_PASSWORD:root}
+    url: jdbc:mysql://${TRAIN_FOOD_MYSQL_HOST:localhost}:${TRAIN_FOOD_MYSQL_PORT:3306}/${TRAIN_FOOD_MYSQL_DATABASE:ts-train-food-mysql}?useSSL=false
+    username: ${TRAIN_FOOD_MYSQL_USER:tsapp}
+    password: ${TRAIN_FOOD_MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

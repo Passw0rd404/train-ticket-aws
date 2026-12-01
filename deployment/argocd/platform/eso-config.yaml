@@ -15,11 +15,17 @@ spec:
     targetRevision: main
     path: deployment/charts/external-secrets/config
   destination:
-    server: https://kubernetes.default.svc
+    name: in-cluster
     namespace: external-secrets
   syncPolicy:
     automated:
-      prune: true
+      prune: false
       selfHeal: true
     syncOptions:
       - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 5m
