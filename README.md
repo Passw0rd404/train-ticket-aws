@@ -1,5 +1,4 @@
-<!-- TODO: Add cover image once ready -->
-<!-- ![Train Ticket AWS Architecture](docs/cover.png) -->
+![Train Ticket AWS Architecture](./train-ticket-aws.png)
 
 # train-ticket-aws
 
@@ -7,8 +6,7 @@
 
 A GitOps-first, security-hardened Kubernetes platform running the 44-service Train Ticket microservice benchmark on AWS EKS, built with Managed EKS Argo CD, External Secrets Operator (EKS Pod Identity), Traefik Gateway API + Argo Rollouts, Karpenter, Kyverno CEL policies, Cloudflare Tunnel & Pages, and Grafana Cloud (Mimir / Loki / Tempo / Faro / Alloy).
 
-<!-- TODO: Replace with your blog post URL once published -->
-> *Blog post coming soon — full architecture deep-dive, GitOps sync waves, and lessons learned.*
+Read the full story behind this project on my blog: **[Train Ticket on AWS EKS — Architecture, GitOps & Lessons Learned](https://abdullahsameh.tech/blog/train-ticket-aws)**
 
 ---
 
