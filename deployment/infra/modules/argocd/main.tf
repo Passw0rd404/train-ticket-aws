@@ -76,4 +76,6 @@ resource "aws_eks_access_policy_association" "argocd" {
   access_scope {
     type = "cluster"
   }
+
+  depends_on = [module.capability]
 }

@@ -117,6 +117,7 @@ module "karpenter" {
   namespace    = "karpenter"
 
   create_pod_identity_association = true
+  enable_inline_policy            = true
   node_iam_role_use_name_prefix   = false
   node_iam_role_name              = "${var.name}-karpenter-node"
   queue_name                      = var.name
