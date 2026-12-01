@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TF_VERSION: '1.11.0'
+  TF_VERSION: '1.15.8'
   # Whole tree (the stack and the modules), used by fmt and the linters
   INFRA_DIR: './deployment/infra'
   # The only environment
