@@ -11,6 +11,9 @@ metadata:
 spec:
   failurePolicy: Fail
   reinvocationPolicy: IfNeeded
+  autogen:
+    podControllers:
+      controllers: []
   matchConstraints:
     resourceRules:
       - apiGroups: [""]
@@ -38,12 +41,19 @@ spec:
                   name: c.name,
                   imagePullPolicy: c.image.endsWith(":latest") ? "Always" : c.?imagePullPolicy.orValue("IfNotPresent"),
                   securityContext: Object.spec.containers.securityContext{
-                    allowPrivilegeEscalation: false,
-                    capabilities: Object.spec.containers.securityContext.capabilities{
-                      drop: ["ALL"]
-                    }
+                    allowPrivilegeEscalation: false
                   }
                 }
               )
             }
           }
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          object.spec.containers.map(c,
+            JSONPatch{
+              op: "add",
+              path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/securityContext/capabilities",
+              value: {"drop": dyn(["ALL"]), "add": dyn(c.?securityContext.?capabilities.?add.orValue([]))}
+            }
+          )
