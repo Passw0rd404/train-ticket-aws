@@ -22,7 +22,7 @@ spec:
     verifyDigest: true
     required: true
   attestors:
-    - name: github-actions
+    - name: githubActions
       cosign:
         keyless:
           identities:
@@ -33,6 +33,6 @@ spec:
   validations:
     - message: "GHCR images must carry a valid Cosign signature from train-ticket-aws build-push.yml."
       expression: >-
-        images.containers.map(image, verifyImageSignatures(image, [attestors.github-actions])).all(e, e > 0) &&
-        images.initContainers.map(image, verifyImageSignatures(image, [attestors.github-actions])).all(e, e > 0) &&
-        images.ephemeralContainers.map(image, verifyImageSignatures(image, [attestors.github-actions])).all(e, e > 0)
+        images.containers.map(image, verifyImageSignatures(image, [attestors.githubActions])).all(e, e > 0) &&
+        images.initContainers.map(image, verifyImageSignatures(image, [attestors.githubActions])).all(e, e > 0) &&
+        images.ephemeralContainers.map(image, verifyImageSignatures(image, [attestors.githubActions])).all(e, e > 0)
