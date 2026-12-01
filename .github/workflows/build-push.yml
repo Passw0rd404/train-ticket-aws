@@ -28,6 +28,8 @@ env:
   # "1" = block the push on fixable HIGH/CRITICAL findings.
   # Start at "0" (legacy Java 8 stack) and flip to "1" once the findings are clean.
   JAVA_TRIVY_EXIT_CODE: "0"
+  TRIVY_TIMEOUT: 25m
+  TRIVY_NO_PROGRESS: "true"
 
 # Pull requests only BUILD and SCAN (validation). Pushes to main and v* tags
 # BUILD, SCAN, PUSH, then SIGN and attach SBOM + provenance.
