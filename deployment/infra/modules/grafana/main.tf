@@ -505,8 +505,9 @@ resource "grafana_contact_point" "email" {
 }
 
 resource "grafana_notification_policy" "default" {
+  count           = var.alert_email != "" ? 1 : 0
   provider        = grafana.stack
-  contact_point   = var.alert_email != "" ? grafana_contact_point.email[0].name : "grafana-default-email"
+  contact_point   = grafana_contact_point.email[0].name
   group_by        = ["alertname", "namespace"]
   group_wait      = "30s"
   group_interval  = "5m"
