@@ -4,7 +4,7 @@ namespace: tt-mysql-rabbitmq
 
 image:
   registry: ghcr.io/passw0rd404
-  tag: sha-c54c350
+  tag: sha-8e177d4
 
 env:
   SPRING_MAIN_ALLOW_CIRCULAR_REFERENCES: "true"
