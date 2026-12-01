@@ -31,20 +31,20 @@ mq_deployment_mode = "SINGLE_INSTANCE"
 secret_recovery_window_days = 0
 apply_immediately           = true
 
-# Cloudflare (existing abdullahsameh.tech apex stays untouched)
-cloudflare_zone_name = "abdullahsameh.tech"
-api_hostname         = "api.abdullahsameh.tech"
+# Cloudflare (existing apex domain stays untouched)
+cloudflare_zone_name = "REPLACE_ME"
+api_hostname         = "api.REPLACE_ME"
 pages_project_name   = "train-ticket-ui"
-pages_domain         = "aws.abdullahsameh.tech"
+pages_domain         = "aws.REPLACE_ME"
 traefik_service_url  = "http://traefik.traefik.svc.cluster.local:80"
 
 # Argo CD (managed EKS capability; creates one IAM Identity Center admin user)
 enable_argocd            = true
 argocd_create_admin_user = true
 argocd_admin_username    = "argocd-admin"
-argocd_admin_email       = "mern01555206319@gmail.com"
+argocd_admin_email       = "REPLACE_ME@example.com"
 
 # Grafana Cloud (fill in your Grafana Cloud stack slug)
-grafana_stack_slug = "microalligator1624"
+grafana_stack_slug = "REPLACE_ME"
 
-alert_email = "mern01555206319@gmail.com"
+alert_email = "REPLACE_ME@example.com"

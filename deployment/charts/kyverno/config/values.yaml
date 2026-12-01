@@ -1,7 +1,7 @@
-ghcrPrefix: ghcr.io/passw0rd404/
+ghcrPrefix: ghcr.io/REPLACE_ME_GITHUB_OWNER/
 cosign:
   issuer: https://token.actions.githubusercontent.com
-  subjectRegExp: "^https://github\\.com/Passw0rd404/train-ticket-aws/\\.github/workflows/build-push\\.yml@refs/heads/main$"
+  subjectRegExp: "^https://github\\.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO/\\.github/workflows/build-push\\.yml@refs/heads/main$"
 
 appNamespaces:
   - tt-mysql

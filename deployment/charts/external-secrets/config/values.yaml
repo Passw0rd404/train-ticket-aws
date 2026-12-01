@@ -1,6 +1,6 @@
 # Everything that changes from one AWS account / environment to another lives here.
 global:
-  accountId: "777832745447"           # AWS account ID, keep the quotes: "123456789012"
+  accountId: "REPLACE_ME"           # AWS account ID, keep the quotes: "123456789012"
   region: eu-central-1              # region where the secrets live in Secrets Manager
   labelDomain: secrets.example.com  # prefix of the namespace labels that unlock a secret store
 

@@ -13,7 +13,7 @@ spec:
   goTemplateOptions: ["missingkey=error"]
   generators:
     - git:
-        repoURL: https://github.com/Passw0rd404/train-ticket-aws.git
+        repoURL: https://github.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO.git
         revision: main
         files:
           - path: "ts-*/values.yaml"
@@ -27,14 +27,14 @@ spec:
     spec:
       project: train-ticket
       sources:
-        - repoURL: https://github.com/Passw0rd404/train-ticket-aws.git
+        - repoURL: https://github.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO.git
           targetRevision: main
           path: deployment/charts/tt-app
           helm:
             releaseName: '{{ .name }}'
             valueFiles:
               - '$values/{{ .path.path }}/values.yaml'
-        - repoURL: https://github.com/Passw0rd404/train-ticket-aws.git
+        - repoURL: https://github.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO.git
           targetRevision: main
           ref: values
       destination:

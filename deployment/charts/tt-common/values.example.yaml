@@ -15,7 +15,7 @@ replicaCount: 1                 # ignored when autoscaling.enabled
 # priorityClassName: ""
 
 image:
-  # registry: ghcr.io/passw0rd404   # default: global.image.registry
+  # registry: ghcr.io/REPLACE_ME_GITHUB_OWNER   # default: global.image.registry
   # repository: ts-order-service    # default: name
   # tag: latest                     # default: global.image.tag, then "latest"
   # digest: ""                      # sha256:... (wins over tag)
@@ -128,7 +128,7 @@ mysql:
 # ---- shared by all services (put in one common file, -f global.yaml) -------
 global:
   image:
-    registry: ghcr.io/passw0rd404
+    registry: ghcr.io/REPLACE_ME_GITHUB_OWNER
     tag: latest
     pullPolicy: IfNotPresent
   # imagePullSecrets: []

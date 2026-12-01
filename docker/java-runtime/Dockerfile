@@ -1,7 +1,7 @@
 FROM eclipse-temurin:8-jre
 
 # Links the published package to this repository, so the repo's workflows can pull it
-LABEL org.opencontainers.image.source="https://github.com/Passw0rd404/train-ticket-aws" \
+LABEL org.opencontainers.image.source="https://github.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO" \
       org.opencontainers.image.description="Java 8 runtime with the OpenTelemetry agent, runs as a non-root user"
 
 # The timezone every Java service used to set in its own Dockerfile

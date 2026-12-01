@@ -1,4 +1,4 @@
-ARG JAVA_RUNTIME_IMAGE=ghcr.io/passw0rd404/train-ticket-java-runtime:latest
+ARG JAVA_RUNTIME_IMAGE=ghcr.io/REPLACE_ME_GITHUB_OWNER/train-ticket-java-runtime:latest
 FROM ${JAVA_RUNTIME_IMAGE}
 
 ENV OTEL_SERVICE_NAME=ts-config-service

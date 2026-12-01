@@ -31,7 +31,7 @@ spec:
       expression: >-
         object.spec.containers.all(c, !c.?securityContext.?privileged.orValue(false)) &&
         object.spec.?initContainers.orValue([]).all(c, !c.?securityContext.?privileged.orValue(false))
-    - message: "Only approved registries/images (ghcr.io/passw0rd404/*, mysql:8.4, traefik, cloudflare/cloudflared) are allowed."
+    - message: "Only approved registries/images (ghcr.io/<owner>/*, mysql:8.4, traefik, cloudflare/cloudflared) are allowed."
       expression: >-
         (object.spec.containers + object.spec.?initContainers.orValue([])).all(c,
           c.image.startsWith("{{ .Values.ghcrPrefix }}") ||

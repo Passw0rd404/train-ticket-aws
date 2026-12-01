@@ -13,7 +13,7 @@ spec:
   sourceNamespaces:
     - argocd
   sourceRepos:
-    - https://github.com/Passw0rd404/train-ticket-aws.git
+    - https://github.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO.git
     - https://argoproj.github.io/argo-helm
     - https://charts.external-secrets.io
     - https://traefik.github.io/charts
@@ -41,7 +41,7 @@ spec:
   sourceNamespaces:
     - argocd
   sourceRepos:
-    - https://github.com/Passw0rd404/train-ticket-aws.git
+    - https://github.com/REPLACE_ME_GITHUB_OWNER/REPLACE_ME_REPO.git
   destinations:
     - name: in-cluster
       namespace: tt-mysql-rabbitmq

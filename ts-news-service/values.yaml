@@ -3,7 +3,7 @@ port: 12862
 namespace: tt-no-secrets
 
 image:
-  registry: ghcr.io/passw0rd404
+  registry: ghcr.io/REPLACE_ME_GITHUB_OWNER
   tag: sha-bf43911
 
 resources:

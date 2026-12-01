@@ -34,5 +34,5 @@ variable "admin_family_name" {
 
 variable "admin_email" {
   type    = string
-  default = "mern01555206319@gmail.com"
+  default = "REPLACE_ME@example.com"
 }

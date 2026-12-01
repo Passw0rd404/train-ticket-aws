@@ -6,7 +6,7 @@
 {{- $canaryName := include "tt-common.canaryService" . -}}
 {{- $svcPort := $svc.port | default (include "tt-common.port" . | int) -}}
 {{- $parentRefs := $hr.parentRefs | default (list (dict "name" "traefik-gateway" "namespace" "traefik" "sectionName" "web")) -}}
-{{- $hostnames := $hr.hostnames | default (list "api.abdullahsameh.tech") }}
+{{- $hostnames := $hr.hostnames | default (list "api.REPLACE_ME") }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute

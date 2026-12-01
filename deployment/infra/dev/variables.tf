@@ -144,12 +144,12 @@ variable "cloudflare_account_id" {
 
 variable "cloudflare_zone_name" {
   type    = string
-  default = "abdullahsameh.tech"
+  default = "REPLACE_ME"
 }
 
 variable "api_hostname" {
   type    = string
-  default = "api.abdullahsameh.tech"
+  default = "api.REPLACE_ME"
 }
 
 variable "pages_project_name" {
@@ -159,7 +159,7 @@ variable "pages_project_name" {
 
 variable "pages_domain" {
   type    = string
-  default = "aws.abdullahsameh.tech"
+  default = "aws.REPLACE_ME"
 }
 
 variable "traefik_service_url" {
@@ -201,7 +201,7 @@ variable "argocd_admin_family_name" {
 
 variable "argocd_admin_email" {
   type    = string
-  default = "mern01555206319@gmail.com"
+  default = "REPLACE_ME@example.com"
 }
 
 variable "db_readonly_user" {
@@ -228,7 +228,7 @@ variable "grafana_cloud_provider_api_url" {
 variable "alert_email" {
   description = "Email address for Grafana and CloudWatch SNS alerts"
   type        = string
-  default     = "mern01555206319@gmail.com"
+  default     = "REPLACE_ME@example.com"
 }
 
 variable "bootstrap_argocd_manifests" {
