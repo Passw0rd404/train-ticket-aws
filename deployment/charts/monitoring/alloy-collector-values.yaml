@@ -71,7 +71,7 @@ alloy:
 
       otelcol.exporter.otlphttp "grafana_cloud" {
         client {
-          endpoint = sys.env("OTLP_ENDPOINT")
+          endpoint = sys.env("OTLP_ENDPOINT") + "/otlp"
           auth     = otelcol.auth.basic.grafana_cloud.handler
         }
       }
