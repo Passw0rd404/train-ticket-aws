@@ -495,6 +495,7 @@ resource "grafana_rule_group" "alerts" {
 }
 
 resource "grafana_contact_point" "email" {
+  count    = var.alert_email != "" ? 1 : 0
   provider = grafana.stack
   name     = "Train Ticket Alerts Email"
 
@@ -505,7 +506,7 @@ resource "grafana_contact_point" "email" {
 
 resource "grafana_notification_policy" "default" {
   provider        = grafana.stack
-  contact_point   = grafana_contact_point.email.name
+  contact_point   = var.alert_email != "" ? grafana_contact_point.email[0].name : "grafana-default-email"
   group_by        = ["alertname", "namespace"]
   group_wait      = "30s"
   group_interval  = "5m"

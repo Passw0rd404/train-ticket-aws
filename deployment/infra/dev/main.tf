@@ -163,7 +163,7 @@ module "grafana" {
   env             = var.env
   stack_slug      = var.grafana_stack_slug
   frontend_origin = "https://${var.pages_domain}"
-  alert_email     = var.alert_email
+  alert_email     = var.grafana_alert_email
 }
 
 module "cloudwatch" {

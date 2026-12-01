@@ -236,3 +236,9 @@ variable "bootstrap_argocd_manifests" {
   type        = bool
   default     = true
 }
+
+variable "grafana_alert_email" {
+  description = "Optional email for Grafana alerts (must be a Grafana Cloud org member). Leave empty to use grafana-default-email."
+  type        = string
+  default     = ""
+}
