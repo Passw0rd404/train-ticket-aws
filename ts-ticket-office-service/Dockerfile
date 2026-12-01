@@ -21,7 +21,7 @@ ENV NODE_OPTIONS="--require @opentelemetry/auto-instrumentations-node/register" 
     OTEL_EXPORTER_OTLP_PROTOCOL=grpc \
     OTEL_METRICS_EXPORTER=none \
     OTEL_LOGS_EXPORTER=none \
-    OTEL_NODE_ENABLED_INSTRUMENTATIONS=http,express,mysql \
+    OTEL_NODE_ENABLED_INSTRUMENTATIONS=http,express,mysql2 \
     OTEL_NODE_RESOURCE_DETECTORS=env,process
 
 # The official image already ships a non-root "node" user (UID 1000). The code stays
