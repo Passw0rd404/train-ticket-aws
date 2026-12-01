@@ -60,13 +60,11 @@ public class ConsignPriceServiceImpl implements ConsignPriceService {
     public Response createAndModifyPrice(ConsignPrice config, HttpHeaders headers) {
         ConsignPriceServiceImpl.LOGGER.info("[createAndModifyPrice][Create New Price Config]");
         //update price
-        ConsignPrice originalConfig;
-        if (repository.findByIndex(0) != null) {
-            originalConfig = repository.findByIndex(0);
-        } else {
+        ConsignPrice originalConfig = repository.findByIndex(0);
+        if (originalConfig == null) {
             originalConfig = new ConsignPrice();
+            originalConfig.setId(config.getId());
         }
-        originalConfig.setId(config.getId());
         originalConfig.setIndex(0);
         originalConfig.setInitialPrice(config.getInitialPrice());
         originalConfig.setInitialWeight(config.getInitialWeight());
