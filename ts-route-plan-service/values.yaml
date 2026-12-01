@@ -4,7 +4,7 @@ namespace: tt-no-secrets
 
 image:
   registry: ghcr.io/passw0rd404
-  tag: sha-4425dd1
+  tag: sha-c54c350
 
 env:
   SPRING_MAIN_ALLOW_CIRCULAR_REFERENCES: "true"
