@@ -39,7 +39,7 @@ def hello():
     if not data:
         try:
             data = json.loads(request.get_data().decode("utf-8"))
-        except Exception:
+        except (json.JSONDecodeError, UnicodeDecodeError, ValueError):
             return jsonify({"msg": "invalid json body"}), 400
 
     image_b64 = data.get("img") if isinstance(data, dict) else None
@@ -53,7 +53,7 @@ def hello():
         if image is None:
             return jsonify({"msg": "invalid image data"}), 400
         result = check(image)
-    except Exception:
+    except (cv2.error, ValueError, TypeError, OSError):
         logger.exception("Avatar processing failed")
         return jsonify({"msg": "failed to process image"}), 500
 

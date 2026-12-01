@@ -1,4 +1,3 @@
-#coding:utf-8
 import json
 import os
 import urllib.request
@@ -52,7 +51,6 @@ class GetVoucherHandler(tornado.web.RequestHandler):
             orderResult = self.queryOrderByIdAndType(orderId, order_type, auth_header)
             order = orderResult["data"]
 
-            global mysql_config
             conn = pymysql.connect(**mysql_config)
             cur = conn.cursor()
             sql = (
@@ -101,7 +99,6 @@ class GetVoucherHandler(tornado.web.RequestHandler):
         return json.loads(response.read())
 
     def fetchVoucherByOrderId(self, orderId):
-        global mysql_config
         sql = "SELECT * FROM voucher where order_id = %s"
         if feature_flag_service.is_enabled("tt-feat-17"):
             sql = "SELECT * FROM (SELECT * FROM voucher where order_id = %s)"

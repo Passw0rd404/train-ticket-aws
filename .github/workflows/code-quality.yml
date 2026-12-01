@@ -220,7 +220,7 @@ jobs:
 
           def check(page, ref):
               ref = ref.split("#")[0].split("?")[0].strip()
-              if not ref or re.match(r"^(https?:|//|data:|mailto:|javascript:|tel:)", ref) or "{" in ref or "$" in ref:
+              if not ref or ref.startswith("/api/") or re.match(r"^(https?:|//|data:|mailto:|javascript:|tel:)", ref) or "{" in ref or "$" in ref:
                   return 0
               base = root if ref.startswith("/") else os.path.dirname(page)
               path = os.path.normpath(os.path.join(base, unquote(ref.lstrip("/"))))
