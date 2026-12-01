@@ -3,7 +3,7 @@ mysqldExporter:
 sqlExporter:
   image: burningalchemist/sql_exporter:0.18.0
 rabbitmqExporter:
-  image: kbudde/rabbitmq-exporter:v1.0.0-RC19
+  image: kbudde/rabbitmq-exporter:1.0.0-RC19
 
 appNamespaces:
   - tt-mysql
