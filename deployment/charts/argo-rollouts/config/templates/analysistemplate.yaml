@@ -7,7 +7,15 @@ spec:
   args:
     - name: service
     - name: prom-url
+      valueFrom:
+        secretKeyRef:
+          name: grafana-prom-read
+          key: prom_url
     - name: prom-auth
+      valueFrom:
+        secretKeyRef:
+          name: grafana-prom-read
+          key: basic_auth
   metrics:
     - name: canary-5xx-error-rate
       interval: 30s

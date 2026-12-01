@@ -20,8 +20,6 @@
       "templates" (list (dict "templateName" "canary-http-health" "clusterScope" true))
       "args" (list
         (dict "name" "service" "value" $name)
-        (dict "name" "prom-url" "valueFrom" (dict "secretKeyRef" (dict "name" "grafana-prom-read" "key" "prom_url")))
-        (dict "name" "prom-auth" "valueFrom" (dict "secretKeyRef" (dict "name" "grafana-prom-read" "key" "basic_auth")))
       )
     ))
     (dict "setWeight" 50)
