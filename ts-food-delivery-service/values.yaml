@@ -4,7 +4,7 @@ namespace: tt-mysql
 
 image:
   registry: ghcr.io/passw0rd404
-  tag: sha-8e177d4
+  tag: sha-bf43911
 
 env:
   SPRING_MAIN_ALLOW_CIRCULAR_REFERENCES: "true"
